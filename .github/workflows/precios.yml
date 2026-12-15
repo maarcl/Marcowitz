@@ -1,0 +1,37 @@
+# Tarea automática: cada mañana descarga los precios mensuales y guarda precios.json.
+# GitHub Pages lo publica solo y la app lo lee.
+# También sirve para AÑADIR un activo: Actions → Actualizar precios → Run workflow,
+# escribe el ticker (o varios separados por comas) y pulsa el botón verde.
+name: Actualizar precios
+on:
+  schedule:
+    - cron: "40 6 * * 1-6"   # 6:40 UTC = 7:40 en Madrid (8:40 en verano)
+  workflow_dispatch:
+    inputs:
+      ticker:
+        description: "Activo(s) a añadir, de Yahoo Finanzas (ej.: VWCE.DE, VOO). Vacío = solo actualizar."
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: precios
+  cancel-in-progress: false
+jobs:
+  precios:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Descargar
+        env:
+          TICKER: ${{ github.event.inputs.ticker }}
+        run: python scripts/precios.py $TICKER
+      - name: Guardar si ha cambiado
+        run: |
+          git config user.name "precios-bot"
+          git config user.email "precios-bot@users.noreply.github.com"
+          git add precios.json tickers.txt
+          git diff --cached --quiet || (git commit -m "Precios $(date -u +%F)" && git pull --rebase && git push)

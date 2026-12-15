@@ -1,0 +1,21 @@
+# Un código de Yahoo Finanzas por línea. Cada mañana GitHub descarga el historial
+# mensual de todos y lo guarda en precios.json, que es lo que lee la app.
+# Para añadir uno: desde la app (botón «Añadir a la lista») o escribiéndolo aquí.
+# Los tipos de cambio (EURUSD=X...) se añaden solos según la moneda de cada fondo.
+
+# ETFs en euros
+VWCE.DE
+VUAA.MI
+IS3N.DE
+EXUS.DE
+IUSN.DE
+
+# Carteras famosas (ETFs de EE. UU., en dólares)
+VOO
+VTI
+VXUS
+BND
+SHY
+TLT
+BIL
+GLD
