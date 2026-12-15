@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marcowitz</title>
+<meta name="description" content="Compara carteras con datos del pasado. No predice el futuro.">
+<meta name="theme-color" content="#0E1A2E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Marcowitz">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<link rel="preload" href="fuentes/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<aside class="lateral" id="ajustes" aria-label="Ajustes"></aside>
+<div class="velo" id="velo"></div>
+<main class="principal">
+  <nav class="pestanas" role="tablist">
+    <button class="pestana" role="tab" data-p="1" aria-selected="true"><span class="num">01</span>Activos</button>
+    <button class="pestana" role="tab" data-p="2" aria-selected="false"><span class="num">02</span>Estadísticas</button>
+    <button class="pestana" role="tab" data-p="3" aria-selected="false"><span class="num">03</span>Frontera</button>
+    <button class="pestana" role="tab" data-p="4" aria-selected="false"><span class="num">04</span>Mi cartera</button>
+    <button class="pestana pestana-ajustes" id="boton-ajustes" type="button"><span class="num">··</span>Ajustes</button>
+  </nav>
+  <div id="contenido"><p class="carga">Cargando precios…</p></div>
+</main>
+<script src="js/mates.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/diagnostico.js"></script>
+<script src="js/aprende.js"></script>
+<script src="js/graficos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
